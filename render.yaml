@@ -1,0 +1,36 @@
+# Render blueprint — client: Forever The Style Icon (Surat, Gujarat)
+# STATIC SITE — no backend service block. This repo is a static frontend only.
+# Do NOT copy this file into another client's repo — each client repo has its
+# own Render service.
+
+services:
+  - type: static_site
+    name: forever-the-style-icon-shop
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    branch: client/forever-the-style-icon
+    envVars:
+      # BUG 4.4: env var names are CASE-SENSITIVE on Render — keep these EXACTLY
+      # as written (same names in .env.example and the Render dashboard).
+      - key: VITE_SHOP_NAME
+        value: Forever The Style Icon
+      - key: VITE_SHOP_TAGLINE
+        value: Trendy women's western wear, co-ord sets, kurtis & festive fashion
+      - key: VITE_SHOP_FOUNDED_YEAR
+        value: "2019"
+      - key: VITE_SHOP_LOGO_PATH
+        value: /favicon.ico
+      - key: VITE_WHATSAPP_NUMBER
+        value: "919723064405"
+      - key: VITE_INSTAGRAM_HANDLE
+        value: foreverthestyle
+      - key: VITE_CONTACT_EMAIL
+        value: support@foreverthestyle.in
+      - key: VITE_WEBSITE_URL
+        value: https://www.instagram.com/foreverthestyle/
+      - key: VITE_GOOGLE_MAPS_URL
+        value: "https://www.google.com/maps/place/FOREVER+%22the+style+icon%22/@21.1953499,72.7955328,17z/data=!3m1!4b1!4m6!3m5!1s0x3be04d0a1243898b:0x2023c0f114abd22f!8m2!3d21.1953449!4d72.7981077!16s%2Fg%2F11h0b5gqwv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+      - key: VITE_GOOGLE_MAPS_EMBED_URL
+        value: ""
