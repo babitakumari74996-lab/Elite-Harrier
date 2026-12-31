@@ -14,19 +14,19 @@ const env = import.meta.env as Record<string, string | undefined>;
 
 export const shopConfig = {
   /** Display name — shown in nav logo, footer, page titles, JSON-LD. */
-  shopName: env["VITE_SHOP_NAME"]?.trim() || "Forever, Style Icon",
+  shopName: env["VITE_SHOP_NAME"]?.trim() || "Elite Harrier",
 
   /** Short brand line — used in hero subtitle and footer blurb. */
   tagline:
     env["VITE_SHOP_TAGLINE"]?.trim() ||
-    "Trendy women's western wear, co-ord sets, kurtis & festive fashion",
+    "Premium menswear, royal wedding sherwanis, suits, blazers & ethnic wear",
 
   tagline_footer:
     env["VITE_SHOP_TAGLINE"]?.trim() ||
-    "Forever The Style Icon is a women's fashion retail brand in Adajan and Mota Varachha, Surat, specialising in trendy western wear, co-ord sets, party dresses, kurtis, and festive ethnic wear with all-India delivery.",
+    "Elite Harrier by Black Hawk (with ETHNIX) is a premium menswear and wedding boutique at Sujawalpur Chowk, Machhahi Road, Muzaffarpur, Bihar, specialising in royal sherwanis, Jodhpuri suits, Indo-Western wear, wedding blazers, and trendy casual fashion.",
 
   /** Year the store was founded — used in the "House" story. */
-  foundedYear: env["VITE_SHOP_FOUNDED_YEAR"] ?? "2019",
+  foundedYear: env["VITE_SHOP_FOUNDED_YEAR"] ?? "2022",
 
   /** Brand accent — primary color from brand identity. */
   primaryColor: "#1A1A1A",
@@ -38,17 +38,16 @@ export const shopConfig = {
    * No "+", no spaces, no dashes or the wa.me link breaks (BUG 4.2).
    * Official studio contact.
    */
-  whatsappNumber: env["VITE_WHATSAPP_NUMBER"]?.trim() || "+91 97230 64405",
+  whatsappNumber: env["VITE_WHATSAPP_NUMBER"]?.trim() || "+91 70164 79156",
 
   /** Instagram handle (no "@" required in value, kept for display). */
-  instagramHandle: env["VITE_INSTAGRAM_HANDLE"] ?? "foreverthestyle",
+  instagramHandle: env["VITE_INSTAGRAM_HANDLE"] ?? "eliteharrier.estore",
 
   /** Public contact email — footer, account profile, JSON-LD. */
-  contactEmail: env["VITE_CONTACT_EMAIL"] ?? "support@foreverthestyle.in",
+  contactEmail: env["VITE_CONTACT_EMAIL"] ?? "support@eliteharrier.com",
 
   /** Deployed site URL — JSON-LD `sameAs` + OG URL. */
-  websiteUrl:
-    env["VITE_WEBSITE_URL"] ?? "https://www.instagram.com/foreverthestyle/",
+  websiteUrl: env["VITE_WEBSITE_URL"] ?? "https://eliteharrier.com",
 
   /**
    * Products: this template ships a STATIC catalog in `src/lib/products.ts`
@@ -60,13 +59,11 @@ export const shopConfig = {
 
   /** Store location — footer "Visit the store" + JSON-LD. */
   address: {
-    street:
-      env["VITE_SHOP_STREET"] ??
-      "U-1/2/3, Silver Spring, Opp. Shree Ram Petrol Pump",
-    locality: env["VITE_SHOP_LOCALITY"] ?? "Anand Mahal Road, Adajan",
-    city: env["VITE_SHOP_CITY"] ?? "Surat",
-    region: env["VITE_SHOP_REGION"] ?? "Gujarat",
-    postalCode: env["VITE_SHOP_POSTAL"] ?? "395009",
+    street: env["VITE_SHOP_STREET"] ?? "Sujawalpur Chowk, Machhahi Road",
+    locality: env["VITE_SHOP_LOCALITY"] ?? "Sujawalpur",
+    city: env["VITE_SHOP_CITY"] ?? "Muzaffarpur",
+    region: env["VITE_SHOP_REGION"] ?? "Bihar",
+    postalCode: env["VITE_SHOP_POSTAL"] ?? "843105",
     country: "India",
   },
 
@@ -75,26 +72,26 @@ export const shopConfig = {
    */
   googleMapsUrl:
     env["VITE_GOOGLE_MAPS_URL"] ??
-    "https://www.google.com/maps/place/FOREVER+%22the+style+icon%22/@21.1953499,72.7955328,17z/data=!3m1!4b1!4m6!3m5!1s0x3be04d0a1243898b:0x2023c0f114abd22f!8m2!3d21.1953449!4d72.7981077!16s%2Fg%2F11h0b5gqwv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "https://www.google.com/maps/place/Elite+harrier/@25.9618451,85.5597787,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed75e0993b5619:0xb49d3bb25db254bf!8m2!3d25.9618403!4d85.5623536!16s%2Fg%2F11pz0mv3ds?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
 
   /** Google Maps embed (iframe) URL — leave "" until an embed link is provided. */
   googleMapsEmbedUrl: env["VITE_GOOGLE_MAPS_EMBED_URL"] ?? "",
 
   /** Display phone (spaces fine) + tel: href (digits only). */
-  phone: "+91 97230 64405",
-  phoneHref: "+919723064405",
+  phone: "+91 70164 79156",
+  phoneHref: "+917016479156",
 
   /** Opening hours line — footer + boutiques. */
-  hours: env["VITE_SHOP_HOURS"] ?? "Mon – Sun · 10:00 AM - 9:00 PM",
+  hours: env["VITE_SHOP_HOURS"] ?? "Mon – Sun · 10:00 AM - 8:00 PM",
 
-  /** Geo coordinates for JSON-LD — approximate for Anand Mahal Road, Adajan, Surat. */
-  lat: 21.1959,
-  lng: 72.7933,
+  /** Geo coordinates for JSON-LD — exact coordinates from official listing. */
+  lat: 25.961445,
+  lng: 85.562057,
 
   /** Hero headline — first line white, second line gold italic. */
   hero: {
-    part1: "Forever The",
-    part2: "Style Icon",
+    part1: "Elite Harrier",
+    part2: "By Black Hawk",
   },
 
   /**
@@ -106,46 +103,45 @@ export const shopConfig = {
     /** Enable Today's Fashion brand mode. */
     enabled: env["VITE_TODAY_FASHION_ENABLED"] !== "false",
     /** Display name — shown in nav logo, footer, page titles, JSON-LD. */
-    shopName: env["VITE_TODAY_FASHION_SHOP_NAME"] ?? "Forever The Style Icon",
+    shopName:
+      env["VITE_TODAY_FASHION_SHOP_NAME"] ?? "Elite Harrier by Black Hawk",
     /** City — used in page titles and descriptions. */
-    city: env["VITE_TODAY_FASHION_CITY"] ?? "Surat",
+    city: env["VITE_TODAY_FASHION_CITY"] ?? "Muzaffarpur",
     /** Street address — footer "Visit the store". */
     street:
-      env["VITE_TODAY_FASHION_STREET"] ??
-      "U-1/2/3, Silver Spring, Opp. Shree Ram Petrol Pump",
+      env["VITE_TODAY_FASHION_STREET"] ?? "Sujawalpur Chowk, Machhahi Road",
     /** Locality — used in full address. */
-    locality:
-      env["VITE_TODAY_FASHION_LOCALITY"] ?? "Anand Mahal Road, Adajan",
+    locality: env["VITE_TODAY_FASHION_LOCALITY"] ?? "Sujawalpur",
     /** Region — used in full address. */
-    region: env["VITE_TODAY_FASHION_REGION"] ?? "Gujarat",
+    region: env["VITE_TODAY_FASHION_REGION"] ?? "Bihar",
     /** Postal code. */
-    postalCode: env["VITE_TODAY_FASHION_POSTAL"] ?? "395009",
+    postalCode: env["VITE_TODAY_FASHION_POSTAL"] ?? "843105",
     /** Country. */
     country: "India",
     /** Google Maps URL. */
     googleMapsUrl:
       env["VITE_TODAY_FASHION_GOOGLE_MAPS_URL"] ??
-      "https://www.google.com/maps/place/FOREVER+%22the+style+icon%22/@21.1953499,72.7955328,17z/data=!3m1!4b1!4m6!3m5!1s0x3be04d0a1243898b:0x2023c0f114abd22f!8m2!3d21.1953449!4d72.7981077!16s%2Fg%2F11h0b5gqwv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "https://google.com",
     /** Contact email. */
     contactEmail:
-      env["VITE_TODAY_FASHION_CONTACT_EMAIL"] ?? "support@foreverthestyle.in",
+      env["VITE_TODAY_FASHION_CONTACT_EMAIL"] ?? "support@eliteharrier.com",
     /** Instagram handle. */
     instagramHandle:
-      env["VITE_TODAY_FASHION_INSTAGRAM_HANDLE"] ?? "foreverthestyle",
+      env["VITE_TODAY_FASHION_INSTAGRAM_HANDLE"] ?? "eliteharrier.estore",
     /** WhatsApp number. */
     whatsappNumber:
-      env["VITE_TODAY_FASHION_WHATSAPP_NUMBER"] ?? "919723064405",
+      env["VITE_TODAY_FASHION_WHATSAPP_NUMBER"] ?? "917016479156",
     /** Opening hours. */
     hours:
-      env["VITE_TODAY_FASHION_HOURS"] ?? "Mon – Sun · 10:00 – 21:00",
+      env["VITE_TODAY_FASHION_HOURS"] ?? "Mon – Sun · 10:00 – 20:00",
     /** Latitude for JSON-LD. */
     lat: env["VITE_TODAY_FASHION_LAT"]
       ? parseFloat(env["VITE_TODAY_FASHION_LAT"])
-      : 21.1959,
+      : 25.961445,
     /** Longitude for JSON-LD. */
     lng: env["VITE_TODAY_FASHION_LNG"]
       ? parseFloat(env["VITE_TODAY_FASHION_LNG"])
-      : 72.7933,
+      : 85.562057,
   } as const,
 } as const;
 
