@@ -87,26 +87,10 @@ app.use(
   }),
 );
 
-// Security headers + force HTTPS for non-local production hosts.
-app.use((req, res, next) => {
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "")
-    .split(",")[0]
-    .trim();
-  const isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host);
-  const forwardedProto = String(req.headers["x-forwarded-proto"] || "")
-    .split(",")[0]
-    .trim()
-    .toLowerCase();
-  const isProductionBehindProxy = Boolean(forwardedProto) || process.env.NODE_ENV === "production";
-  if (
-    !isLocalHost &&
-    isProductionBehindProxy &&
-    (forwardedProto === "http" || (req.protocol === "http" && process.env.NODE_ENV === "production"))
-  ) {
-    res.redirect(301, `https://${host}${req.originalUrl}`);
-    return;
-  }
-
+// Security headers only. HTTPS redirects are handled by Vercel/Render at the
+// edge — redirecting on req.protocol here causes an infinite loop on Vercel
+// because the serverless function receives internal HTTP requests.
+app.use((_req, res, next) => {
   res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
